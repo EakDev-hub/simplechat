@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Real-time Chat POC</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="chat-container">
+        <header class="chat-header">
+            <h1>Real-time Chat POC</h1>
+            <div class="status">
+                <span id="connection-status" class="disconnected">Disconnected</span>
+                <span id="user-count">0 users online</span>
+            </div>
+        </header>
+
+        <div class="messages-container">
+            <div id="messages" class="messages">
+                <!-- Messages will be displayed here -->
+            </div>
+        </div>
+
+        <div class="input-container">
+            <div class="username-section">
+                <input type="text" id="username" placeholder="Enter your name..." maxlength="20">
+                <button id="set-username">Set Name</button>
+            </div>
+            <div class="message-section">
+                <input type="text" id="message-input" placeholder="Type your message..." maxlength="500" disabled>
+                <button id="send-button" disabled>Send</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Socket.IO Client -->
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
